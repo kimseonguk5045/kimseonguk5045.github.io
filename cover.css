@@ -61,3 +61,6 @@ html{scroll-snap-type:y proximity}.awards{scroll-snap-align:start;background:#f4
 .cover{min-width:calc(1440*var(--u));min-height:100svh;background:linear-gradient(112deg,#eef8f8,#d3ebed 40%,#acd7dc 74%);border-top:calc(6*var(--u)) solid #1f95a3}
 .cv-top{flex:1 0 calc(444*var(--u));border-top:0;background:none}
 .life{flex:1 0 calc(350*var(--u));background:#fff;display:flex;flex-direction:column;justify-content:center}
+/* 휴대폰도 컴퓨터와 같은 모양(viewport 폭 1280). 세로로 들면 화면 높이만큼 늘리지 않음 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (pointer:coarse) and (orientation:portrait){.cover{min-height:0}}
