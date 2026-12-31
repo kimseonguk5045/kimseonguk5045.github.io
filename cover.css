@@ -57,8 +57,7 @@ html{scroll-snap-type:y proximity}.awards{scroll-snap-align:start;background:#f4
 .cv-fit p b{font-size:calc(18*var(--u));font-weight:700;color:#17262b}
 .cv-fit p span{font-size:calc(14.69*var(--u));color:#48626a}
 
-/* 화면 고정: 1440x800 그림 한 장을 창에 맞춰 통째로 줄이고 늘림. 남는 위아래는 바탕색으로 채움 */
+/* 화면 고정: 1440x800 그림 한 장을 창에 맞춰 통째로 줄이고 늘림. 남는 높이는 위아래 여백에 고르게 나눔 */
 .cover{min-width:calc(1440*var(--u));min-height:100svh;background:linear-gradient(112deg,#eef8f8,#d3ebed 40%,#acd7dc 74%);border-top:calc(6*var(--u)) solid #1f95a3}
-.cover::before,.cover::after{content:"";flex:1}.cover::before{flex-grow:.55}.cover::after{background:#fff}
-.cv-top{flex:none;height:calc(444*var(--u));border-top:0;background:none}
-.life{flex:none;height:calc(350*var(--u));background:#fff}
+.cv-top{flex:1 0 calc(444*var(--u));border-top:0;background:none}
+.life{flex:1 0 calc(350*var(--u));background:#fff;display:flex;flex-direction:column;justify-content:center}
