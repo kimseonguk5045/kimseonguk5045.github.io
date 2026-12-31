@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>김성욱 포트폴리오 · SOTA · YASS</title>
+<meta name="description" content="영남이공대 전기자동화과 김성욱 — 스마트 테이블 SOTA와 AI 위험구역 감지 YASS 활동 정리">
+<style>
+:root{--ink:#10192b;--navy:#0e1a2e;--navy2:#16253f;--gold:#c9a24a;--gold2:#e6c97a;--bg:#f5f3ee;--card:#fff;--mut:#5d6677;--line:#e2ded3;--ok:#2f8f5b;--warn:#c0392b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(14,26,46,.96);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;gap:18px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap}
+nav b{color:var(--gold2);margin-right:auto}
+nav a{color:#cfd6e4;text-decoration:none;font-size:14px}
+nav a:hover{color:#fff}
+header.hero{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:72px 0 64px}
+.hero small{color:var(--gold2);letter-spacing:.08em}
+.hero h1{font-size:clamp(30px,6vw,48px);margin:10px 0 14px;line-height:1.25}
+.hero p{max-width:640px;color:#d5dbe8;margin:0 0 26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid rgba(230,201,122,.5);color:var(--gold2);padding:5px 12px;border-radius:99px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:34px}
+.stat{background:rgba(255,255,255,.07);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-size:22px;color:var(--gold2)}
+.stat span{font-size:13px;color:#c5cddd}
+section{padding:60px 0}
+section.alt{background:#fff}
+h2{font-size:clamp(22px,4vw,30px);margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 28px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 8px;font-size:18px}
+.card .tag{display:inline-block;font-size:12px;font-weight:700;color:#7a5b10;background:#f6ecd0;border-radius:6px;padding:2px 8px;margin-bottom:8px}
+ul.t{margin:6px 0 0;padding-left:18px}
+ul.t li{margin:3px 0}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:8px}
+.flow>div{padding:18px;border:1px solid var(--line);background:var(--card)}
+.flow>div:first-child{border-radius:14px 0 0 14px}
+.flow>div:last-child{border-radius:0 14px 14px 0}
+.flow h4{margin:0 0 6px;color:#7a5b10}
+.need{color:var(--warn);font-weight:700}
+.demo{background:var(--navy);border-radius:18px;padding:18px;color:#fff}
+.demo h3{margin:0 0 4px}
+.demo .hint{color:#b9c3d8;font-size:14px;margin:0 0 14px}
+.dgrid{display:grid;grid-template-columns:260px 1fr;gap:16px}
+@media(max-width:820px){.dgrid{grid-template-columns:1fr}}
+.phone{background:#fff;color:var(--ink);border-radius:22px;padding:14px;border:6px solid #222;min-height:430px}
+.phone h4{margin:2px 0 8px;font-size:15px}
+.seatrow{display:flex;gap:6px;margin-bottom:10px}
+.seatrow button,.menu button,.go,.ctl button{font:inherit;cursor:pointer}
+.seatrow button{flex:1;padding:7px 0;border:1px solid var(--line);background:#faf8f3;border-radius:8px}
+.seatrow button.on{background:var(--navy);color:var(--gold2);border-color:var(--navy)}
+.menu button{display:flex;justify-content:space-between;width:100%;text-align:left;padding:9px 10px;margin:5px 0;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:14px}
+.menu button.on{border-color:var(--gold);background:#fbf5e3}
+.menu small{color:var(--mut)}
+.go{width:100%;margin-top:10px;padding:12px;border:0;border-radius:10px;background:var(--gold);color:#241a02;font-weight:800;font-size:15px}
+.go:disabled{opacity:.4;cursor:not-allowed}
+.mine{margin-top:12px;font-size:13px;background:#f3efe3;border-radius:10px;padding:9px 10px;display:none}
+.screen{background:#0a1220;border:1px solid #2a3a5a;border-radius:14px;padding:14px}
+.screen h4{margin:0 0 8px;color:var(--gold2);font-size:14px;letter-spacing:.05em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.cols{grid-template-columns:1fr}}
+.list{min-height:92px}
+.row{display:flex;justify-content:space-between;align-items:center;background:#15233b;border-radius:8px;padding:7px 10px;margin:5px 0;font-size:14px}
+.row b{color:var(--gold2)}
+.eta{white-space:nowrap;margin-left:8px;font-variant-numeric:tabular-nums;color:#fff}
+.st{white-space:nowrap;font-size:12px;padding:1px 8px;border-radius:99px;background:#243a60;color:#cfe0ff;margin-left:6px}
+.st.cook{background:#6b4a10;color:#ffe1a0}.st.rdy{background:#1d5c3f;color:#c6f3da}.st.go{background:#1a4d85;color:#cbe4ff}.st.arr{background:#2f8f5b;color:#fff}
+.track{position:relative;height:118px;margin-top:14px;background:#101c31;border-radius:10px;border:1px solid #2a3a5a;overflow:hidden}
+.belt{position:absolute;left:4%;right:2%;top:42px;height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,#1e6b4a 0 14px,#17543a 14px 28px)}
+.kit{position:absolute;left:0;top:6px;font-size:11px;color:#9fb0cf;padding-left:6px}
+.seat{position:absolute;top:66px;width:44px;margin-left:-22px;text-align:center;font-size:11px;color:#9fb0cf}
+.seat i{display:block;width:20px;height:20px;margin:0 auto 2px;border-radius:5px;border:2px solid #4b6290}
+.seat.hot i{background:var(--ok);border-color:var(--ok)}
+.tray{position:absolute;top:30px;width:30px;height:20px;margin-left:-15px;border-radius:4px;background:var(--gold);color:#241a02;font-size:11px;font-weight:800;text-align:center;line-height:20px}
+.tray.estop{background:var(--warn);color:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.ctl button{padding:8px 14px;border-radius:8px;border:1px solid #3b5282;background:#16253f;color:#fff}
+.ctl button.stop{background:var(--warn);border-color:var(--warn);font-weight:800}
+.ctl .msg{font-size:13px;color:#ffb4a8}
+.log{margin-top:10px;font:12px/1.5 ui-monospace,Consolas,monospace;color:#8fe0b0;background:#07101d;border-radius:8px;padding:8px 10px;height:92px;overflow:auto}
+.note{font-size:13px;color:#b9c3d8;margin-top:10px}
+.note code{color:var(--gold2)}
+.shot{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.shot img{display:block;width:100%;height:210px;object-fit:cover}
+.shot.tall img{object-fit:contain;background:#0a1220}
+.shot figcaption{padding:10px 14px;font-size:14px;color:var(--mut)}
+.slot{border:2px dashed #c8c0a8;border-radius:14px;min-height:210px;display:flex;align-items:center;justify-content:center;text-align:center;color:#8a8266;padding:16px;background:#fbf9f3}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#f3efe3}
+.tl{border-left:3px solid var(--gold);margin-left:6px;padding-left:18px}
+.tl div{margin:0 0 16px;position:relative}
+.tl div:before{content:"";position:absolute;left:-26px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--gold)}
+.tl b{display:block}
+footer{background:var(--navy);color:#b9c3d8;padding:34px 0;font-size:14px}
+footer a{color:var(--gold2)}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><b>김성욱</b><a href="#demo">시연</a><a href="#sota">SOTA</a><a href="#yass">YASS</a><a href="#awards">수상</a><a href="#photos">사진</a><a href="#about">소개</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<small>PORTFOLIO · 영남이공대학교 전기자동화과</small>
+<h1>만든 것을 직접 움직여 보며<br>오차를 줄이는 사람, 김성욱</h1>
+<p>제철소 전기정비와 굴착기 조립 현장을 거쳐 전기자동화과에서 설비 제어를 배우고 있습니다. 아래에서 제가 만든 스마트 테이블 SOTA가 움직이는 모습을 직접 눌러 볼 수 있습니다.</p>
+<div class="chips"><span class="chip">설비 제어</span><span class="chip">아두이노 펌웨어</span><span class="chip">Flask 서버</span><span class="chip">PLC·결선·설치</span><span class="chip">현장 안전</span></div>
+<div class="stats">
+<div class="stat"><b>2등</b><span>2026 ANCHOR 창업 아이디어 경진대회 (SOTA)</span></div>
+<div class="stat"><b>대상</b><span>교내 창의적 종합설계 경진대회 (YASS, 18개 팀 중)</span></div>
+<div class="stat"><b>은상</b><span>스마트팩토리 컨소시엄 예선 (YASS, 24개 팀 중 2위)</span></div>
+<div class="stat"><b>0.073 mm</b><span>SOTA 위치 제어 분해능(펄스당)</span></div>
+</div>
+</div></header>
+
+<section id="demo"><div class="wrap">
+<h2>직접 눌러 보는 SOTA 시연</h2>
+<p class="sub">실제 SOTA와 같은 흐름과 도착 시간 계산식으로 움직이는 축소판입니다. 시간은 실제 조리시간을 약 1/10.5로 줄였고, 컨베이어 이동·수령·복귀 시간은 실측값입니다.</p>
+<div class="demo">
+<h3>손님이 주문하면 벨트가 음식을 좌석까지 보냅니다</h3>
+<p class="hint">① 좌석 고르기 → ② 메뉴 고르기 → ③ 주문. 여러 번 주문해서 대기열이 쌓이는 모습과 도착 예상 시간이 바뀌는 것을 보세요.</p>
+<div class="dgrid">
+ <div class="phone">
+  <h4>영남덮밥 · 주문</h4>
+  <div class="seatrow" id="seatBtns"></div>
+  <div class="menu" id="menuBtns"></div>
+  <button class="go" id="orderBtn" disabled>주문하기</button>
+  <div class="mine" id="mine"></div>
+ </div>
+ <div>
+  <div class="screen">
+   <div class="cols">
+    <div><h4>조리 · 대기</h4><div class="list" id="qList"></div></div>
+    <div><h4>배송 · 수령</h4><div class="list" id="dList"></div></div>
+   </div>
+   <div class="track" id="track"><div class="kit">주방</div><div class="belt"></div><div class="tray" id="tray">SOTA</div></div>
+  </div>
+  <div class="ctl">
+   <button id="estop" class="stop">비상정지</button>
+   <button id="resume" disabled>해제</button>
+   <button id="burst">주문 3건 한 번에</button>
+   <button id="reset">초기화</button>
+   <span class="msg" id="msg"></span>
+  </div>
+  <div class="log" id="log"></div>
+ </div>
+</div>
+<p class="note">도착 예상 시간 = 조리 슬롯 + 컨베이어 점유 시간 + 실측 이동시간으로 계산합니다. 단순히 조리시간을 더하는 방식은 대기가 쌓일수록 크게 틀려서 이 방식으로 바꿨습니다. <code>T_arrive = max(컨베이어 비는 시각, 조리 완료+3초, 현재) + 이동시간</code></p>
+</div>
+</div></section>
+
+<section id="sota" class="alt"><div class="wrap">
+<h2>SOTA — 스마트 테이블</h2>
+<p class="sub">Smart Ordering &amp; Table Automation · 영남이공대 전기자동화과 캡스톤디자인 4조 · 2026.09 ~ 12 · 7명</p>
+
+<div class="flow">
+ <div><h4>1. 내가 한 역할</h4><ul class="t"><li>아이디어 제안, 전체 시스템 설계</li><li>소프트웨어 전체: Flask+SQLite 서버, 화면 4종</li><li>도착 예상 시간 알고리즘</li><li>아두이노 펌웨어, 결선, 서버-장치 연동</li><li>보정·시험, 보고서·발표·특허 초안</li></ul></div>
+ <div><h4>2. 만든 것</h4><ul class="t"><li>좌석 QR로 앱 없이 주문</li><li>TV 현황판에 순서와 도착 시간 표시</li><li>약 1 m 벨트 컨베이어가 좌석 3곳으로 자동 서빙</li><li>라즈베리파이 본체: 플러그 하나로 전체 기동</li></ul></div>
+ <div><h4>3. 결과</h4><ul class="t"><li>기능 시험 15항목 전부 정상</li><li>2026 ANCHOR 창업 아이디어 경진대회 2등 + 기업가정신상</li><li>발명신고서 제출, 특허명세서 초안(청구항 16항)</li><li>태국 IPITEx 2027 출품 예정 (2027.02.01~07)</li></ul></div>
+</div>
+
+<h3 style="margin-top:34px">왜 만들었나</h3>
+<p>점심시간 소규모 식당에서는 1~2명이 주문·조리·서빙·응대를 한꺼번에 합니다. 주문은 키오스크로 디지털화되고 있지만, 음식을 좌석까지 나르는 일과 "언제 나와요?"에 답하는 일은 여전히 사람 몫입니다. 서빙 장치가 따로 돌면 화면의 대기시간과 실제 도착이 어긋나서, 주문·표시·이송을 하나의 대기열로 묶었습니다.</p>
+
+<h3 style="margin-top:30px">시스템 구조</h3>
+<div class="grid g2">
+ <div class="card"><span class="tag">소프트웨어</span><h3>라즈베리파이 4B</h3><ul class="t"><li>Flask + SQLite 주문 서버, 자체 Wi-Fi(SSID "SOTA")</li><li>손님 폰·요리사 아이패드·TV 현황판 등 화면 4종</li><li>재시작해도 주문 유지, 부팅하면 서버 자동 시작</li></ul></div>
+ <div class="card"><span class="tag">하드웨어</span><h3>아두이노 우노 + 스텝모터</h3><ul class="t"><li>NEMA17 + GT2 20T→40T(2:1) + TB6600 드라이버</li><li>원점 센서 1개, 펄스 계수로 좌석 위치 제어</li><li>상태 기계 7개, 비상정지, 이동 한계 900 mm</li><li>USB 직렬 신호로 서버와 동기화</li></ul></div>
+</div>
+
+<h3 style="margin-top:34px">문제를 풀어 간 과정</h3>
+<p class="sub" style="margin-bottom:10px">프로그램 값과 실제 벨트가 계속 어긋나서, 측정하고 고치는 일을 반복했습니다. 눌러서 펼쳐 보세요.</p>
+<details open><summary>① 명령은 200 mm인데 실제로는 다르게 움직였다</summary><p><b>원인:</b> 롤러 유효 지름이 이론값 30 mm가 아니었습니다(벨트 두께·표면). <b>해결:</b> "200 mm 이동"을 반복 실측해 유효 지름을 <b>37.1 mm</b>로 보정하고 좌석 거리(300/515/740 mm)도 실측으로 확정했습니다. <b>결과:</b> 명령 200 mm가 실제 20 cm가 되었습니다.</p></details>
+<details><summary>② 출발할 때 탈조, 멈출 때 그릇이 흔들렸다</summary><p><b>원인:</b> 초기 속도 조건이 너무 빨랐습니다. <b>해결:</b> 펄스 간격 6,000 µs에서 1,700 µs까지 사다리꼴 가감속(기울기 6 µs)을 넣었습니다. <b>결과:</b> 그릇을 실어도 부드럽게 출발하고 정지합니다.</p></details>
+<details><summary>③ 좌석마다 센서 4개 대신 센서 1개로</summary><p>좌석마다 센서를 달면 배선과 설치가 늘어납니다. 펄스 계수로 위치를 계산하고, 복귀할 때마다 원점 센서에서 위치를 0으로 초기화해 왕복 오차가 쌓이지 않게 했습니다. 센서가 4개에서 1개로 줄고, 좌석 수는 설정값만 바꾸면 됩니다.</p></details>
+<details><summary>④ 화면 시간이 실제와 따로 갔다</summary><p>서버와 컨베이어를 USB 직렬 신호로 연결해 이동·도착·복귀 때마다 주문 상태가 자동으로 바뀌게 했습니다. 서버는 듣기 전용이라, 서버가 꺼져도 버튼만으로 컨베이어는 계속 동작합니다.</p></details>
+<details><summary>⑤ 비상정지가 동작하지 않았다 (12월 13일 시험 중 발견)</summary><p>결선과 상태별 입력 처리를 점검해 고쳤습니다. 펄스마다 비상정지를 확인하고, 수령 대기 중에는 해당 좌석 버튼만 받도록 했습니다. 12월 17일 재시험에서 정상 동작을 확인했습니다. <span class="need">(재시험 결과 문구 확인 필요)</span></p></details>
+
+<h3 style="margin-top:30px">실측 vs 계산 (스톱워치)</h3>
+<table><tr><th>좌석</th><th>거리</th><th>이동 실측</th><th>이동 계산</th><th>복귀 실측</th><th>복귀 계산</th></tr>
+<tr><td>1번</td><td>300 mm</td><td>10.90 s</td><td>10.14 s</td><td>9.55 s</td><td>8.61 s</td></tr>
+<tr><td>2번</td><td>515 mm</td><td>16.00 s</td><td>15.21 s</td><td>14.50 s</td><td>13.67 s</td></tr>
+<tr><td>3번</td><td>740 mm</td><td>21.30 s</td><td>20.50 s</td><td>19.80 s</td><td>18.97 s</td></tr></table>
+<p class="sub" style="margin-top:8px">계산값보다 실측이 조금 길어서, 서버가 실제 이동 시간을 기록해 중앙값으로 기준을 자동 보정합니다.</p>
+</div></section>
+
+<section id="yass"><div class="wrap">
+<h2>YASS — AI 위험구역 감지 시스템</h2>
+<p class="sub">YNC AI Safe Solution · 2026 1학기 공모형 캡스톤디자인(산학협력형) · 2026.05 ~ 08 · 6명</p>
+<div class="flow">
+ <div><h4>1. 내가 한 역할</h4><ul class="t"><li>현장 경험자로서 위험 구역 구획 제안, 바닥 테이프로 구역 표시</li><li>장비 전체 배치</li><li>길이에 맞춰 케이블 재단·포설, 전원 인입</li><li>케이블을 따서 경광등 설치</li></ul></div>
+ <div><h4>2. 팀이 만든 것</h4><ul class="t"><li>카메라 영상에서 사람을 인식(YOLOv8n, Jetson)</li><li>거리별 구역 판정 후 PLC로 경보·설비 전원 차단</li><li>사람 반응에 기대지 않는 자동 차단 구조</li><li>블랙박스 영상 저장, 텔레그램 알림, 웹 관제</li></ul></div>
+ <div><h4>3. 결과</h4><ul class="t"><li>교내 창의적 종합설계 경진대회 <b>대상</b> (18개 팀 중 1위)</li><li>스마트팩토리 컨소시엄 전국 예선 <b>은상</b> (24개 팀 중 2위)</li><li>추론 489.8 ms → 23.5 ms (TensorRT, 팀 실측)</li></ul></div>
+</div>
+<p style="margin-top:18px">AI 모델과 프로그램은 팀원이 맡았고, 저는 제철소 정비 현장에서 겪은 위험을 바탕으로 "오검출로 자꾸 멈추면 현장은 결국 안전장치를 쓰지 않는다"는 현장 관점을 팀에 전했습니다. AI와 무관하게 동작하는 비상스위치를 넣은 것도 같은 이유였습니다. 소프트웨어와 결선 경험은 SOTA에서 직접 쌓았습니다.</p>
+</div></section>
+
+<section id="awards" class="alt"><div class="wrap">
+<h2>수상</h2><p class="sub">상장 확인 후 정리한 기록입니다.</p>
+<div class="tl">
+<div><b>2026.10.15 · 교내 창의적 종합설계 경진대회 대상</b>YASS · 18개 팀 중 1위 · 영남이공대 공학기술교육혁신센터</div>
+<div><b>2026.11.06 · 스마트팩토리 컨소시엄 창의적 종합설계 경진대회 예선 은상</b>YASS · 전국 24개 팀 중 2위</div>
+<div><b>2026.11.13 · ANCHOR 창업 아이디어 경진대회 2등 + 기업가정신상</b>SOTA(팀장). 같은 대회에서 제가 참여한 창업동아리 AIES 팀도 1등을 했습니다(교수님 주도 과제에 참여).</div>
+<div><b>2026.12 · 발명신고서 제출</b>SOTA · 특허명세서 초안 작성(청구항 16항, 도면 13매)</div>
+<div><b>2027.02.01~07 · 태국 방콕 IPITEx 2027 출품 예정</b>SOTA · 영문화와 영문 홍보 영상 제작 완료 <span class="need">(출품 확정 여부 확인 필요)</span></div>
+</div></div></section>
+
+<section id="photos"><div class="wrap">
+<h2>작업 사진</h2><p class="sub">제작 과정과 결과물입니다.</p>
+<div class="grid g3">
+ <figure class="shot"><img onerror="this.parentNode.style.display='none'" src="img/seats.jpg" alt="좌석 QR 카드와 컨베이어" loading="lazy"><figcaption>좌석 3곳과 QR 카드가 놓인 컨베이어</figcaption></figure>
+ <figure class="shot"><img onerror="this.parentNode.style.display='none'" src="img/tvbelt.jpg" alt="TV 현황판과 컨베이어" loading="lazy"><figcaption>TV 현황판과 컨베이어</figcaption></figure>
+ <figure class="shot"><img onerror="this.parentNode.style.display='none'" src="img/box.jpg" alt="제어함 내부" loading="lazy"><figcaption>제어함 하나로 통합한 본체</figcaption></figure>
+ <figure class="shot"><img onerror="this.parentNode.style.display='none'" src="img/wiring.jpg" alt="결선" loading="lazy"><figcaption>아두이노·드라이버 결선</figcaption></figure>
+ <figure class="shot"><img onerror="this.parentNode.style.display='none'" src="img/buttons.jpg" alt="버튼 박스" loading="lazy"><figcaption>배송·수령 버튼과 비상정지</figcaption></figure>
+ <figure class="shot"><img onerror="this.parentNode.style.display='none'" src="img/conveyor.jpg" alt="컨베이어와 스텝모터" loading="lazy"><figcaption>컨베이어와 스텝모터</figcaption></figure>
+</div>
+<h3 style="margin-top:30px">실제 화면</h3>
+<div class="grid g3">
+ <figure class="shot tall"><img onerror="this.parentNode.style.display='none'" src="img/board.jpg" alt="TV 현황판"><figcaption>TV 현황판</figcaption></figure>
+ <figure class="shot tall"><img onerror="this.parentNode.style.display='none'" src="img/order.jpg" alt="주문 화면"><figcaption>손님 주문 화면</figcaption></figure>
+ <figure class="shot tall"><img onerror="this.parentNode.style.display='none'" src="img/kitchen.jpg" alt="요리사 화면"><figcaption>요리사 아이패드 화면</figcaption></figure>
+</div>
+<h3 style="margin-top:30px">수상·단체 사진</h3>
+<div class="grid g3">
+ <div class="slot">사진 넣을 자리<br>(ANCHOR 시상 사진)</div>
+ <div class="slot">사진 넣을 자리<br>(교내 대상 시상 사진)</div>
+ <div class="slot">사진 넣을 자리<br>(팀 단체 사진)</div>
+</div>
+</div></section>
+
+<section id="about" class="alt"><div class="wrap">
+<h2>소개</h2>
+<div class="grid g2">
+ <div class="card"><h3>걸어온 길</h3><ul class="t"><li>포스코PH솔루션 전기정비, 굴착기 조립 경력</li><li>영남이공대 전기자동화과 2학년</li><li>산업안전산업기사 등 자격 보유 <span class="need">(자격 목록 확인 필요)</span></li></ul></div>
+ <div class="card"><h3>일하는 방식</h3><ul class="t"><li>프로그램 값과 실물이 다르면 측정부터 합니다</li><li>현장에서 쓰이려면 안전과 단순함이 먼저라고 생각합니다</li><li>만든 것은 직접 시험하고 기록으로 남깁니다</li></ul></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+김성욱 · 영남이공대학교 전기자동화과 · <a href="https://github.com/kimseonguk5045">GitHub</a><br>
+연락처는 지원서에 기재한 정보를 이용해 주세요.
+</div></footer>
+
+<script>
+const MENUS=[
+ {n:'네기규동',p:7900,m:3},{n:'돼지김치두루치기동',p:7500,m:4},{n:'캬베츠 가라아게동',p:7900,m:5},{n:'타마고 에비텐동',p:9500,m:6},{n:'규동 메가콤보',p:11900,m:7}];
+const COOK=m=>m*60/10.5;
+const SEATS=[300,515,740];
+const TGO=[10.9,16.0,21.3], TBACK=[9.55,14.5,19.8], TPICK=6, PREP=3, TRACK=900;
+let sel={seat:0,menu:null}, S;
+function fresh(){S={now:0,paused:false,next:101,orders:[],cook:null,conv:{st:'idle',o:null,t0:0,dur:0},pos:0}}
+fresh();
+const $=id=>document.getElementById(id);
+const sb=$('seatBtns'),mb=$('menuBtns');
+SEATS.forEach((_,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'번 좌석';b.onclick=()=>{sel.seat=i;draw()};sb.appendChild(b)});
+MENUS.forEach((m,i)=>{const b=document.createElement('button');b.innerHTML=`<span>${m.n}</span><small>${m.p.toLocaleString()}원 · ${m.m}분</small>`;b.onclick=()=>{sel.menu=i;draw()};mb.appendChild(b)});
+function log(t){const l=$('log');l.innerHTML+=`[${S.now.toFixed(0).padStart(3,'0')}s] ${t}<br>`;l.scrollTop=l.scrollHeight}
+function order(seat,menu){
+ const o={id:S.next++,seat,menu,st:'wait',ce:0};S.orders.push(o);
+ log(`주문 ${o.id} 접수 (${seat+1}번 좌석, ${MENUS[menu].n})`);return o}
+$('orderBtn').onclick=()=>{if(sel.menu==null)return;const o=order(sel.seat,sel.menu);$('mine').style.display='block';$('mine').dataset.id=o.id;sel.menu=null;draw()};
+$('burst').onclick=()=>{[[2,3],[0,1],[1,0]].forEach(([s,m])=>order(s,m));draw()};
+$('reset').onclick=()=>{fresh();$('log').innerHTML='';$('mine').style.display='none';$('msg').textContent='';$('resume').disabled=true;$('estop').disabled=false;draw()};
+$('estop').onclick=()=>{S.paused=true;$('estop').disabled=true;$('resume').disabled=false;$('msg').textContent='비상정지: 벨트와 현황판이 함께 멈췄습니다';log('ESTOP');draw()};
+$('resume').onclick=()=>{S.paused=false;$('estop').disabled=false;$('resume').disabled=true;$('msg').textContent='';log('RESUME');draw()};
+function step(dt){
+ if(S.paused)return;S.now+=dt;const c=S.conv;
+ if(S.cook&&S.now>=S.cook.ce){S.cook.st='rdy';log(`주문 ${S.cook.id} 조리 완료 (요리사 Done)`);S.cook=null}
+ if(!S.cook){const w=S.orders.find(o=>o.st==='wait');if(w){w.st='cook';w.ce=S.now+COOK(MENUS[w.menu].m);S.cook=w;log(`주문 ${w.id} 조리 시작`)}}
+ if(c.st==='idle'){const r=S.orders.find(o=>o.st==='rdy');if(r){r.st='go';c.st='go';c.o=r;c.t0=S.now;c.dur=TGO[r.seat];log(`SEND,${r.seat+1} 이송 시작`)}}
+ else if(S.now>=c.t0+c.dur){
+  if(c.st==='go'){c.o.st='arr';c.st='pick';c.t0=S.now;c.dur=TPICK;log(`ARRIVE,${c.o.seat+1} 좌석 도착`)}
+  else if(c.st==='pick'){c.o.st='done';log(`RECV,${c.o.seat+1} 수령 완료, 복귀`);c.st='back';c.t0=S.now;c.dur=TBACK[c.o.seat]}
+  else if(c.st==='back'){c.st='idle';c.o=null;log('HOME 원점 복귀, 위치 0 초기화')}
+ }
+ if(c.st==='go'){S.pos=SEATS[c.o.seat]*Math.min(1,(S.now-c.t0)/c.dur)}
+ else if(c.st==='pick'){S.pos=SEATS[c.o.seat]}
+ else if(c.st==='back'){S.pos=SEATS[c.o.seat]*(1-Math.min(1,(S.now-c.t0)/c.dur))}
+ else S.pos=0;
+}
+function etas(){
+ const now=S.now,c=S.conv,res={};
+ let slotFree=S.cook?S.cook.ce:now;
+ let free=now;
+ if(c.st==='go')free=c.t0+c.dur+TPICK+TBACK[c.o.seat];
+ else if(c.st==='pick')free=c.t0+c.dur+TBACK[c.o.seat];
+ else if(c.st==='back')free=c.t0+c.dur;
+ for(const o of S.orders){
+  if(o.st==='done')continue;
+  if(o.st==='go'){res[o.id]=c.t0+c.dur;continue}
+  if(o.st==='arr'){res[o.id]=now;continue}
+  let ready;
+  if(o.st==='rdy')ready=now;
+  else if(o.st==='cook')ready=o.ce;
+  else{ready=Math.max(slotFree,now)+COOK(MENUS[o.menu].m);slotFree=ready}
+  const start=Math.max(free,ready+PREP,now);
+  const arr=start+TGO[o.seat];free=arr+TPICK+TBACK[o.seat];res[o.id]=arr}
+ return res}
+const LBL={wait:['대기','st'],cook:['조리 중','st cook'],rdy:['배송 대기','st rdy'],go:['배송 중','st go'],arr:['도착','st arr']};
+function draw(){
+ [...sb.children].forEach((b,i)=>b.classList.toggle('on',i===sel.seat));
+ [...mb.children].forEach((b,i)=>b.classList.toggle('on',i===sel.menu));
+ $('orderBtn').disabled=sel.menu==null;
+ const E=etas();
+ const q=S.orders.filter(o=>o.st==='wait'||o.st==='cook');
+ const d=S.orders.filter(o=>['rdy','go','arr'].includes(o.st));
+ const row=o=>`<div class="row"><span><b>${o.id}</b> · ${o.seat+1}번 ${MENUS[o.menu].n}<span class="${LBL[o.st][1]}">${LBL[o.st][0]}</span></span><span class="eta">${o.st==='arr'?'도착':'약 '+Math.max(0,Math.ceil(E[o.id]-S.now))+'초'}</span></div>`;
+ $('qList').innerHTML=q.length?q.map(row).join(''):'<div class="row">대기 주문 없음</div>';
+ $('dList').innerHTML=d.length?d.map(row).join(''):'<div class="row">배송 중인 주문 없음</div>';
+ const mine=S.orders.find(o=>o.id==$('mine').dataset.id);
+ if(mine){$('mine').innerHTML=mine.st==='done'?`내 주문 ${mine.id}번: 수령 완료`:`내 주문 ${mine.id}번: <b>${LBL[mine.st][0]}</b>, ${mine.st==='arr'?'좌석에 도착했습니다':'좌석 도착까지 약 '+Math.max(0,Math.ceil(E[mine.id]-S.now))+'초'}`}
+ const tr=$('track'),w=tr.clientWidth,x=p=>w*0.10+(w*0.84)*(p/TRACK);
+ $('tray').style.left=x(S.pos)+'px';$('tray').classList.toggle('estop',S.paused);
+ $('tray').textContent=S.conv.o?S.conv.o.id:'SOTA';
+ tr.querySelectorAll('.seat').forEach(e=>e.remove());
+ SEATS.forEach((p,i)=>{const e=document.createElement('div');e.className='seat'+((S.conv.o&&S.conv.o.seat===i&&(S.conv.st==='pick'))?' hot':'');e.style.left=x(p)+'px';e.innerHTML=`<i></i>${i+1}번`;tr.appendChild(e)})
+}
+let last=performance.now();
+setInterval(()=>{const n=performance.now(),dt=Math.min(.5,(n-last)/1000);last=n;step(dt);draw()},100);
+window.addEventListener('resize',draw);
+draw();
+</script>
+</body>
+</html>
