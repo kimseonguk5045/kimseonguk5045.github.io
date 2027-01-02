@@ -1,5 +1,5 @@
 /* 표지(컴퓨터). --u = 1440px 폭 기준 1px */
-html{scroll-snap-type:y proximity}.awards{scroll-snap-align:start;background:#f4f5f7}
+html{scroll-snap-type:y proximity}
 .on-cover .bar{transform:translateY(-100%);visibility:hidden}.bar{transition:transform .25s}
 .cover{--u:max(.5px,min(100vw/1440,100svh/800));--g:calc((100% - 1278*var(--u))/2);--pw:calc(210*var(--u));min-height:calc(800*var(--u));scroll-snap-align:start;display:flex;flex-direction:column;background:#fff;color:#17262b}
 .cv-top{position:relative;flex:1;overflow:hidden;display:grid;grid-template-columns:auto 1fr;align-content:center;gap:calc(27.2*var(--u)) calc(43.2*var(--u));padding:calc(27.2*var(--u)) var(--g);
