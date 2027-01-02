@@ -68,3 +68,5 @@
 /* 목차 5줄 */
 .cover .toc b{font-size:calc(18.5*var(--u));line-height:1.3}.cover .toc span{font-size:calc(12.5*var(--u));line-height:1.35}
 /* 목차 5줄 끝 */
+
+.cover .steps .lic{display:block;margin-top:calc(2*var(--u));font-size:calc(12.5*var(--u));line-height:1.5;letter-spacing:-.03em;color:#2d6f7a}
